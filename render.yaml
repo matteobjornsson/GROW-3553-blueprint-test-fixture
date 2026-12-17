@@ -13,4 +13,4 @@ services:
         fromService:
           type: web
           name: blueprint-env-copy-smoke
-          envVarKey: SOURCE_VALUE
+          envVarKey: TEST_EMPTY
