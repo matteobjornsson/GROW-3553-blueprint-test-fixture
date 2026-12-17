@@ -1,5 +1,28 @@
-envVarGroups:
-  - name: grow-3553-beta
+# On creation, enter seed for SOURCE_KEY. After both keys show seed,
+# clear SOURCE_KEY in the Dashboard, save it, and manually sync this Blueprint.
+# DESTINATION_KEY should still exist with an empty value.
+services:
+  - type: web
+    name: exp-4710-source
+    runtime: image
+    region: oregon
+    plan: free
+    image:
+      url: docker.io/library/nginx:alpine
     envVars:
-      - key: FIXTURE
-        value: beta
+      - key: SOURCE_KEY
+        sync: false
+
+  - type: web
+    name: exp-4710-destination
+    runtime: image
+    region: oregon
+    plan: free
+    image:
+      url: docker.io/library/nginx:alpine
+    envVars:
+      - key: DESTINATION_KEY
+        fromService:
+          type: web
+          name: exp-4710-source
+          envVarKey: SOURCE_KEY
